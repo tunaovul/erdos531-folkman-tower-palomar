@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A tower bound for Folkman numbers (Erdős Problem 531)"
+  description: >-
+    The Folkman number F(k) is the least N such that every 2-colouring of
+    {1, …, N} contains k distinct positive integers whose nonempty subset
+    sums are all at most N and all of one colour. Erdős Problem 531 asks to
+    estimate F(k); the known lower bounds are double exponential, and the
+    upper bound quoted in the literature is A. D. Taylor's of 1981, a tower
+    of height 4k − 3. This entry proves F(k) ≤ tw_{2k−2}(2k+2), a tower of
+    2k − 2 twos topped by 2k + 2, for every k ≥ 2, in the form "every
+    2-colouring of ℕ has such a set with total at most tw_{2k−2}(2k+2)".
+    The proof follows the off-diagonal induction of Frederickson and
+    Yepremyan: Q(a, b, n) says that every 2-colouring of the finite subsets
+    of ℕ has a red family of a disjoint nonempty subsets of {0, …, n−1}
+    with all unions red, or a blue family of b such sets. A greedy
+    dichotomy over b blocks either gives the blue family or a dense red
+    slice; a density box lemma on a mixed-radix grid (one pair-counting
+    step per dimension) turns the slice into a red Boolean-algebra cube,
+    and the induction hypothesis applied inside its generators gives
+    Q(a+1, b, n′) with n′ + b + 2 ≤ 2^(2^(n+b+2)). The last step is done
+    in base-Ω digits of integers rather than through a binary encoding of
+    sets, which saves one exponential. As far as we found the bound is
+    new; it has not been checked by a human expert, Taylor's paper was not
+    read directly, and the growth question of Erdős Problem 531 remains
+    open.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B75", "05D05"]
+
+sources:
+  - title: "Folkman numbers are at most a tower of height 2k − 2"
+    type: original-proof
+    relationship: other
+    note: >-
+      The informal proof was written by an AI agent (Claude Fable 5.2) on
+      2026-12-16 without web access, and refereed step by step by a
+      separate AI session, which judged it correct. It combines a
+      Lubell-mass version of the Boolean-algebra lemma of Johnston, Lu and
+      Milans with the off-diagonal induction of Frederickson and Yepremyan
+      and does the last step in the integers. The Lean proof in this entry
+      was written without access to that note and follows the same
+      off-diagonal plan with its own density lemmas (a greedy dichotomy and
+      a box lemma on a grid). A literature search on 2026-12-16 (arXiv,
+      OpenAlex, Semantic Scholar, MathOverflow, zbMATH, GitHub code,
+      repositories and issues, erdosproblems.com, and forward citations of
+      Taylor 1981, Johnston–Lu–Milans 2015, Gunderson–Rödl–Sidorenko 1999,
+      Balogh et al. 2017 and Frederickson–Yepremyan 2025) found no
+      improvement of Taylor's upper bound. Every ingredient is published,
+      and an expert may consider the combination routine. Not checked by a
+      human expert.
+    author_endorsement: n/a
+  - title: "Bounds for the disjoint unions theorem"
+    authors:
+      - "Alan D. Taylor"
+    type: paper
+    id: "https://zbmath.org/?q=an:0468.05058"
+    location: "J. Combin. Theory Ser. A 30 (1981), 339–344"
+    relationship: background
+    note: >-
+      The previous upper bound. The paper itself was not
+      read; its bound is taken from how it is quoted: Balogh, Lavrov,
+      Shakan and Wagner (2019) give a tower of height 4k − 3 for F(k), and
+      Frederickson and Yepremyan (2025) give a tower of height 2r(t − 1)
+      for the r-colour disjoint unions theorem with t sets. A tower of
+      height 4k − 3 with entries at least 2 is at least tw_{4k−3}(1), which
+      exceeds tw_{2k−2}(2k+2) for every k ≥ 2.
+    author_endorsement: not-contacted
+  - title: "Monochromatic Hilbert cubes and arithmetic progressions"
+    authors:
+      - "József Balogh"
+      - "Mikhail Lavrov"
+      - "George Shakan"
+      - "Adam Zsolt Wagner"
+    type: paper
+    id: "https://arxiv.org/abs/1805.08938"
+    location: "Electron. J. Combin. 26(2) (2019)"
+    relationship: background
+    note: >-
+      States Taylor's upper bound for F(k) as a tower of height 4k − 3.
+    author_endorsement: not-contacted
+  - title: "Vector space Ramsey numbers and weakly Sidorenko affine configurations"
+    authors:
+      - "Bryce Frederickson"
+      - "Liana Yepremyan"
+    type: paper
+    id: "https://arxiv.org/abs/2308.13489"
+    location: "Q. J. Math. 76 (2025), 77–94"
+    relationship: background
+    note: >-
+      Theorem 5.1 is the off-diagonal induction used here (build only one
+      colour; if it is sparse, find the other colour directly; otherwise
+      find a dense cube and recurse inside its generators), there for
+      colourings of projective spaces over F_2 and F_3. This entry applies
+      the same scheme to finite unions and Folkman's theorem.
+    author_endorsement: not-contacted
+  - title: "Boolean algebras and Lubell functions"
+    authors:
+      - "Travis Johnston"
+      - "Linyuan Lu"
+      - "Kevin G. Milans"
+    type: paper
+    id: "https://arxiv.org/abs/1307.3312"
+    location: "J. Combin. Theory Ser. A 136 (2015), 174–183"
+    relationship: background
+    note: >-
+      Theorem 2 (a family of large Lubell mass contains a Boolean algebra
+      of given dimension) is the density lemma of the informal proof. The
+      Lean proof uses a grid version proved by pair counting instead, in
+      the spirit of the density cube lemmas of Szemerédi and of Gunderson,
+      Rödl and Sidorenko.
+    author_endorsement: not-contacted
+  - title: "An improved lower bound for Folkman's theorem"
+    authors:
+      - "József Balogh"
+      - "Sean Eberhard"
+      - "Bhargav Narayanan"
+      - "Andrew Treglown"
+      - "Adam Zsolt Wagner"
+    type: paper
+    id: "https://arxiv.org/abs/1703.02473"
+    location: "Bull. Lond. Math. Soc. 49 (2017), 745–747"
+    relationship: background
+    note: >-
+      F(k) ≥ 2^(2^(k−1)/k), and the definition of F(k) used here.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #531"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/531"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/531"
+    relationship: background
+    note: >-
+      The open question (estimate F(k); double exponential or tower?).
+      This entry gives a smaller upper bound but does not answer it.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8743"
+    relationship: builds-on
+    note: >-
+      Open pull request by liuhua3251 adding Erdős Problem 531 to
+      formal-conjectures. The definitions SubsetSumsMonochromatic, Forces
+      and F are copied verbatim from its file
+      FormalConjectures/ErdosProblems/531.lean at head commit
+      f87a6256f9f9506ac851503c2c37daae326514de, moved into the namespace
+      Erdos531FolkmanTower. Challenge.lean restates SubsetSumsMonochromatic
+      and Forces in the same source form, and Comparator checks that they
+      are the same terms as the copies used by the proof.
+  - id: "https://github.com/liuhua3251/erdos-531-folkman-lower-bound"
+    relationship: other
+    note: >-
+      Lean proof of Folkman's theorem (qualitative) and of the Erdős–Spencer
+      lower bound for the same definitions. This entry gives a quantitative
+      upper bound, which also implies Folkman's theorem for k ≥ 2.
+  - id: "https://github.com/tunaovul/erdos531-folkman-tower-lean"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1 and Mathlib v4.33.1, without the
+      module system. This entry is its port to Lean v4.35.0.
+
+status:
+  scope: >-
+    Formalizes, with the definitions of formal-conjectures PR #8743, that
+    for every k ≥ 2 every 2-colouring of ℕ has a set of k positive integers
+    with total at most tw (2k − 2) (2k + 2) all of whose nonempty subset
+    sums have the same colour, that is, F(k) ≤ tw_{2k−2}(2k+2). The open
+    question of Erdős Problem 531 (the growth of F(k)) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A literature check of Erdős Problem 531 found the upper bound
+        unchanged since 1981 and set a tower of smaller height as a target.
+        An agent without web access then wrote the informal proof. A
+        separate AI session refereed it step by step, with numerical checks
+        of the lemmas for small parameters, and a third session ran the
+        novelty search.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent received the problem, the known bounds and the target,
+        not a proof strategy.
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proof written in a research harness with a locked statement,
+        kernel-checked verification and standard axioms only. The agent was
+        given only the statement file, with the informal proof removed from
+        its workspace; the statement's comment named the target bound and
+        the published ingredients to credit, not the proof. It found its
+        own route (greedy dichotomy, grid box lemma, last step in base-Ω
+        digits) and reached a complete proof of about 1,000 lines in about
+        45 minutes.
+      cost:
+        wall_time: "about 45 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Blind attempt: statement only, no brief and no informal proof.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Port of the proof to this Palomar layout (Lean v4.35.0, Mathlib
+        v4.35.0, module system, Mathlib-only Challenge) and documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proof. The human chose the
+    problem and approved the formal statement before any proving, after
+    seeing it with an English paraphrase and its edge cases. AI agents
+    (Claude models) found the informal proof, drafted the statement and
+    wrote the Lean proof, and the Lean kernel checked it.
+
+fidelity:
+  divergences: >-
+    None known. The statement uses Forces k N of formal-conjectures PR
+    #8743 rather than F k ≤ N with F k = sInf {N | Forces k N}: if no N
+    worked, F k would be 0, so F k ≤ N alone would be weaker; Forces k N
+    implies F k ≤ N. tw h x is a tower of h twos topped by x. 2 * k − 2 is
+    natural subtraction, harmless for k ≥ 2; k = 0 and k = 1 are excluded.
+    The colouring χ : ℕ → Bool is of all of ℕ, but only the colours of
+    1, …, N matter, because every nonempty subset sum is positive and at
+    most the total.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proof or the novelty claim. Correctness of
+    the Lean proof rests on the Lean kernel and the independent kernels run
+    by Comparator. The informal proof was refereed by a separate AI session.
+    The formal statement was approved by the human maintainer before
+    proving. Taylor's 1981 paper has not been read directly.
+
+alignment:
+  namespace: "Erdos531FolkmanTower"
+  statements:
+    - source: "Folkman numbers are at most a tower of height 2k − 2"
+      lean: "Erdos531FolkmanTower.erdos_531_tower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every k : ℕ with 2 ≤ k, Forces k (tw (2 * k − 2) (2 * k + 2)),
+        that is, F(k) ≤ tw_{2k−2}(2k+2).
+
+acknowledgements: >-
+  Mathlib. B. Frederickson and L. Yepremyan for the off-diagonal induction;
+  T. Johnston, L. Lu and K. G. Milans, D. S. Gunderson, V. Rödl and
+  A. Sidorenko, and E. Szemerédi for the cube lemmas; A. D. Taylor for the
+  previous bound. The definitions SubsetSumsMonochromatic, Forces and
+  F are from formal-conjectures pull request #8743 by liuhua3251
+  (Apache-2.0, copyright The Formal Conjectures Authors).
