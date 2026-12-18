@@ -22,10 +22,14 @@ project:
     and the induction hypothesis applied inside its generators gives
     Q(a+1, b, n′) with n′ + b + 2 ≤ 2^(2^(n+b+2)). The last step is done
     in base-Ω digits of integers rather than through a binary encoding of
-    sets, which saves one exponential. As far as we found the bound is
-    new; it has not been checked by a human expert, Taylor's paper was not
-    read directly, and the growth question of Erdős Problem 531 remains
-    open.
+    sets, which saves one exponential. The bound is smaller than the only
+    upper bound for F(k) we found stated in the literature (A. D. Taylor
+    1981, a stack of 4k − 3 threes). It is probably not the best that
+    published methods give: by our own unrefereed reading, the proof of
+    T. Sanders (arXiv:1904.07581, 2020), with its dependence on the system
+    tracked, should give a tower of bounded height, which would be smaller
+    for k ≥ 5. No human expert has checked this entry, and the growth
+    question of Erdős Problem 531 remains open.
   authors:
     - "Tuna Ovul"
   license: "Apache-2.0"
@@ -53,8 +57,9 @@ sources:
       OpenAlex, Semantic Scholar, MathOverflow, zbMATH, GitHub code,
       repositories and issues, erdosproblems.com, and forward citations of
       Taylor 1981, Johnston–Lu–Milans 2015, Gunderson–Rödl–Sidorenko 1999,
-      Balogh et al. 2017 and Frederickson–Yepremyan 2025) found no
-      improvement of Taylor's upper bound. Every ingredient is published,
+      Balogh et al. 2017 and Frederickson–Yepremyan 2025) found no stated
+      improvement of Taylor's upper bound; see the description for what
+      Sanders' 2020 proof seems to give. Every ingredient is published,
       and an expert may consider the combination routine. Not checked by a
       human expert.
     author_endorsement: n/a
@@ -66,13 +71,25 @@ sources:
     location: "J. Combin. Theory Ser. A 30 (1981), 339–344"
     relationship: background
     note: >-
-      The previous upper bound. The paper itself was not
-      read; its bound is taken from how it is quoted: Balogh, Lavrov,
-      Shakan and Wagner (2019) give a tower of height 4k − 3 for F(k), and
-      Frederickson and Yepremyan (2025) give a tower of height 2r(t − 1)
-      for the r-colour disjoint unions theorem with t sets. A tower of
-      height 4k − 3 with entries at least 2 is at least tw_{4k−3}(1), which
-      exceeds tw_{2k−2}(2k+2) for every k ≥ 2.
+      The earlier stated upper bound. Corollary 3.4 gives a stack of
+      4k − 3 threes for F(k), and Theorem 3.1 a stack of height 2r(t − 1)
+      for the r-colour disjoint unions theorem with t sets. A stack of
+      4k − 3 entries at least 2 is at least tw_{4k−3}(1), which exceeds
+      tw_{2k−2}(2k+2) for every k ≥ 2.
+    author_endorsement: not-contacted
+  - title: "Bootstrapping partition regularity of linear systems"
+    authors:
+      - "Tom Sanders"
+    type: paper
+    id: "https://arxiv.org/abs/1904.07581"
+    location: "Proc. Edinb. Math. Soc. 63 (2020), 630–653"
+    relationship: background
+    note: >-
+      Bounds the r-colour numbers of every partition regular system,
+      Folkman's included, by exp exp(r^{O(1)}) without stating how the
+      constant depends on the system. By our own unrefereed reading,
+      tracking it should give a tower of bounded height in k, smaller than
+      the bound of this entry for k ≥ 5.
     author_endorsement: not-contacted
   - title: "Monochromatic Hilbert cubes and arithmetic progressions"
     authors:

@@ -8,9 +8,11 @@ and all of one colour. The entry proves
 
 $$F(k) \le \mathrm{tw}_{2k-2}(2k+2) \qquad (k \ge 2),$$
 
-a tower of $2k - 2$ twos topped by $2k + 2$. The upper bound we found in the literature is
-A. D. Taylor's of 1981, a tower of height $4k - 3$. As far as we found, the bound here is new. It
-has not been checked by a human expert, we did not read Taylor's paper itself, and every
+a tower of $2k - 2$ twos topped by $2k + 2$. The only upper bound for $F(k)$ we found stated in
+the literature is A. D. Taylor's of 1981, a stack of $4k - 3$ threes, and the bound here is smaller.
+It is probably not the best that published methods give: a 2020 argument of T. Sanders seems to
+yield more for $k \ge 5$ (see [below](#what-is-known-and-what-is-new-here)). The value of this
+entry is an elementary proof, checked in Lean. It has not been checked by a human expert, and every
 ingredient of the proof is published. The problem itself (is $F(k)$ double exponential, or does
 it grow like a tower?) remains open, and this entry does not answer it.
 
@@ -87,8 +89,10 @@ recurse inside its generators. Red is `true`, blue is `false`.
    $(a+1)$-configuration.
 5. **Last step in the integers** (`Top.lean`). The same dichotomy on the $k$ digits of numbers
    $\sum_i (p_i + 1)\,\Omega^i$ in base $\Omega = W(d+1, k-1) + 1$, with the box lemma in one
-   digit, gives $k$ blue integers or $k$ red integers (the base of the cube and $k - 1$ red
-   ones from `Q (k-1) k d`), with total at most $(W(d+1, k-1) + 1)^k$. Doing this step in the
+   digit, gives $k$ blue integers or $k$ red integers: $k - 1$ red ones from `Q (k-1) k d`
+   applied to the first $d$ steps of the box, and the base of the face where the last, largest step
+   is fixed. The largest step exceeds the sum of the others, so the integers are distinct.
+   Their total is at most $(W(d+1, k-1) + 1)^k$. Doing this step in the
    integers, rather than encoding sets as binary numbers, saves one exponential.
 6. **Arithmetic** (`Tower.lean`, `Proof.lean`). Each step costs two exponentials, so $k - 2$
    recursion steps from `Q 1 k k` and the last step give $F(k) \le \mathrm{tw}_{2k-2}(2k+2)$.
@@ -118,23 +122,27 @@ kernels, and the theorem uses exactly `propext`, `Classical.choice` and `Quot.so
 
 ## What is known, and what is new here
 
-- A. D. Taylor, *Bounds for the disjoint unions theorem* (J. Combin. Theory Ser. A 1981). We did
-  not read this paper and rely on how it is quoted. Balogh, Lavrov, Shakan and Wagner
-  ([arXiv:1805.08938](https://arxiv.org/abs/1805.08938), 2019) state Taylor's upper bound for
-  $F(k)$ as a tower of height $4k - 3$. Frederickson and Yepremyan
-  ([arXiv:2308.13489](https://arxiv.org/abs/2308.13489), Theorem 1.2) quote Taylor's bound for
-  the $r$-colour disjoint unions theorem with $t$ sets as a tower of height $2r(t - 1)$.
+- A. D. Taylor, *Bounds for the disjoint unions theorem* (J. Combin. Theory Ser. A 1981),
+  Corollary 3.4: $F(k)$ is at most a stack of $4k - 3$ threes. Theorem 3.1 there bounds the
+  $r$-colour disjoint unions theorem with $t$ sets by a stack of height $2r(t - 1)$.
+- T. Sanders, *Bootstrapping partition regularity of linear systems* (Proc. Edinb. Math. Soc.
+  2020, [arXiv:1904.07581](https://arxiv.org/abs/1904.07581)), proves a bound
+  $\exp\exp(r^{O(1)})$ for $r$ colours and any fixed partition regular system, Folkman's
+  included. He does not state how the constant depends on $k$. By our own unrefereed reading,
+  tracking it through his proof should give $F(k)$ at most a tower of bounded height, about five
+  exponentials. For $k \ge 5$ that would be smaller than the bound here.
 - Lower bounds: Erdős and Spencer (1989), $F(k) \ge 2^{ck^2/\log k}$; Balogh, Eberhard,
   Narayanan, Treglown and Wagner ([arXiv:1703.02473](https://arxiv.org/abs/1703.02473), 2017),
   $F(k) \ge 2^{2^{k-1}/k}$.
 - A tower of height $4k - 3$ with entries at least 2 is at least $\mathrm{tw}_{4k-3}(1)$, and
-  $\mathrm{tw}_{2k-2}(2k+2) < \mathrm{tw}_{4k-3}(1)$ for every $k \ge 2$. So, if the quotations
-  are accurate, the bound here is smaller, whatever the exact entries of Taylor's tower.
+  $\mathrm{tw}_{2k-2}(2k+2) < \mathrm{tw}_{4k-3}(1)$ for every $k \ge 2$. So
+  the bound here is smaller than Taylor's for every $k \ge 2$.
 
 A literature search on 2026-12-16 (arXiv, OpenAlex, Semantic Scholar, MathOverflow, zbMATH,
 GitHub code, repositories and issues, erdosproblems.com, and the works citing Taylor 1981,
 Johnston–Lu–Milans 2015, Gunderson–Rödl–Sidorenko 1999, Balogh et al. 2017 and
-Frederickson–Yepremyan 2025) found no improvement of Taylor's upper bound. Every ingredient is
+Frederickson–Yepremyan 2025) found no stated improvement of Taylor's upper bound. We noticed
+what Sanders' proof seems to give only on 2026-12-18. Every ingredient of the proof here is
 published: the off-diagonal induction of Frederickson and Yepremyan, and density lemmas for
 Boolean-algebra and Hilbert cubes (Johnston–Lu–Milans 2015, Gunderson–Rödl–Sidorenko 1999,
 Szemerédi 1969, Gunderson–Rödl 1998). An expert may well consider the combination routine.
@@ -172,7 +180,7 @@ human maintainer chose the problem and approved the formal statement before any 
 - E. Szemerédi, *On sets of integers containing no four elements in arithmetic progression*, Acta
   Math. Acad. Sci. Hungar. 20 (1969) 89–104.
 - A. D. Taylor, *Bounds for the disjoint unions theorem*, J. Combin. Theory Ser. A 30 (1981)
-  339–344. (Not read by us.)
+  339–344.
 - [Erdős problem #531](https://www.erdosproblems.com/531)
 
 ## Licence
