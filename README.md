@@ -130,7 +130,9 @@ kernels, and the theorem uses exactly `propext`, `Classical.choice` and `Quot.so
   $\exp\exp(r^{O(1)})$ for $r$ colours and any fixed partition regular system, Folkman's
   included. He does not state how the constant depends on $k$. By our own unrefereed reading,
   tracking it through his proof should give $F(k)$ at most a tower of bounded height, about five
-  exponentials. For $k \ge 5$ that would be smaller than the bound here.
+  exponentials. For $k \ge 5$ that would be smaller than the bound here. We learned on 2026-12-21 that
+  experts already knew that his paper gives a tower of bounded height, and that stronger bounds are
+  known without a written source we could cite.
 - Lower bounds: Erdős and Spencer (1989), $F(k) \ge 2^{ck^2/\log k}$; Balogh, Eberhard,
   Narayanan, Treglown and Wagner ([arXiv:1703.02473](https://arxiv.org/abs/1703.02473), 2017),
   $F(k) \ge 2^{2^{k-1}/k}$.
